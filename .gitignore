@@ -1,0 +1,33 @@
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Draft / scratch (local only)
+art/_preview/
+art/_check/
+shots/_work/
+
+# Generated art (rebuild from art/*.py)
+art/*.svg
+art/*.png
+!art/README.md
+
+# Generated audio (rebuild from audio/*.py)
+audio/auditions/*.wav
+audio/auditions/*.mp3
+audio/lines/
+audio/voice_full.wav
+audio/mix.wav
+audio/build/
+audio/*.wav
+
+# Shot renders (local only; rebuild from shots/make_shots.py)
+shots/png/
+shots/svg/
+
+# Render builds (local only; rebuild from render/*.py)
+render/build/
+render/*.mp4
+render/*.png
