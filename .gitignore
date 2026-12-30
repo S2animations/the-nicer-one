@@ -22,10 +22,14 @@ audio/voice_full.wav
 audio/mix.wav
 audio/build/
 audio/*.wav
+audio/timings.json
+audio/token_timings.json
+audio/word_timings.json
 
 # Shot renders (local only; rebuild from shots/make_shots.py)
 shots/png/
 shots/svg/
+shots/shotlist.json
 
 # Render builds (local only; rebuild from render/*.py)
 render/build/
