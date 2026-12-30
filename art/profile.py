@@ -43,6 +43,7 @@ def figure_profile(cx=0, cy=0, s=1.0, uid="prof", who="you", facing="right", eye
         D.append(lg(f"{uid}-screen", [(0, "#EAF4FC"), (1, "#A9C9DF")], x1=0, y1=0, x2=0, y2=1))
     if glow and phone:
         A.append(circle(128, phone_y, 250, f"url(#{uid}-glow)", None, 0))
+    # wavy hair behind
     A.append(g(path("M 30,-104 C 44,-116 36,-142 8,-150 C -40,-162 -92,-130 -98,-70 "
                     "C -102,-28 -98,32 -84,84 C -80,100 -62,104 -50,94 C -60,60 -66,20 -62,-8 "
                     "C -58,-32 -46,-52 -28,-64 C -12,-74 2,-86 8,-98 C 14,-108 22,-110 30,-104 Z",
@@ -50,6 +51,7 @@ def figure_profile(cx=0, cy=0, s=1.0, uid="prof", who="you", facing="right", eye
                path("M -66,-118 C -42,-140 -12,-146 10,-140", "none", P["HAIR_HI"], 7) +
                path("M -92,-44 C -96,-12 -92,22 -82,50", "none", P["HAIR_HI"], 6),
                id=f"{uid}-hair-profile"))
+    # oversized hoodie torso + down hood
     A.append(g(path("M -200,360 C -194,250 -142,172 -62,128 C -30,112 30,110 58,128 "
                     "C 104,154 138,236 146,360 Z", P["HOODIE"], OUTLINE, 6) +
                path("M 146,360 C 138,236 104,154 58,128 L 44,134 C 90,164 120,248 126,360 Z",
@@ -59,9 +61,11 @@ def figure_profile(cx=0, cy=0, s=1.0, uid="prof", who="you", facing="right", eye
                path("M -150,160 C -112,124 -56,112 -24,124 C -58,146 -96,172 -118,208 Z",
                     P["HOODIE_SH"], OUTLINE, 6),
                id=f"{uid}-hoodie-profile"))
+    # neck
     A.append(g(path("M -26,78 L -40,128 C -16,146 22,150 46,142 L 44,88 Z", P["SKIN"], OUTLINE, 6) +
                path("M -24,86 L -34,116 Q -4,132 24,128 L 40,100 Z", P["SKIN_SH"], None, 0),
                id=f"{uid}-neck-profile"))
+    # head in profile
     face = path("M 30,-104 C 56,-98 72,-80 72,-56 C 72,-44 66,-36 66,-24 C 66,-14 70,-6 78,2 "
                 "C 86,10 96,18 94,26 C 92,32 82,32 72,28 C 68,34 76,38 80,42 C 82,46 78,48 74,50 "
                 "C 80,52 84,58 80,66 C 76,76 70,84 56,88 C 34,96 6,96 -16,88 C -44,78 -62,50 -68,20 "
@@ -86,13 +90,14 @@ def figure_profile(cx=0, cy=0, s=1.0, uid="prof", who="you", facing="right", eye
     elif mouth == "smile":
         m = path("M 60,44 Q 74,58 88,44 Q 74,48 60,44 Z", P["MOUTH_IN"], OUTLINE, 5.5)
         m += path("M 64,46 Q 74,52 84,46 L 82,50 Q 74,54 66,50 Z", P["TEETH"], None, 0)
-    else:
+    else:  # too_wide
         m = path("M 52,42 Q 72,62 92,40 Q 84,74 68,74 Q 56,72 52,42 Z", P["MOUTH_IN"], OUTLINE, 6.5)
         m += path("M 56,46 Q 72,58 88,44 L 86,52 Q 72,64 58,54 Z", P["TEETH"], None, 0)
         m += path("M 50,42 Q 44,36 46,28", "none", OUTLINE, 5.5)
     A.append(g(m, id=f"{uid}-mouth-{mouth.replace('_', '-')}"))
     A.append(claw_clip(uid, x=-58, y=-92, rot=-28))
     if phone:
+        # upper arm and forearm raised, holding the phone in front of the face
         arm = path("M -10,360 C 2,270 18,180 44,104 L 104,120 C 98,190 100,266 108,360 Z",
                    P["HOODIE"], OUTLINE, 6)
         arm += path("M 44,104 L 104,120 L 102,136 L 42,122 Z", P["HOODIE_SH"], OUTLINE, 5)

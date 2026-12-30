@@ -17,13 +17,12 @@ Palette (from the brief): night `#0F1119 #181A22 #1E2230 #2B2F39`, teal
   - `head(eyes, mouth, brows, who=...)` — front face, layered. Eyes: `open`,
     `closed`, `wide`, `left`, `right`. Mouth: `neutral`, `o`, `smile`,
     `too_wide`. Brows: `neutral`, `raised`, `worried`. Expressions are layer swaps.
-  - `figure_full`, `figure_back` — full-body front and back views.
+  - `figure_full`, `figure_back`, `figure_profile` — same shapes, same palette.
   - "You": dark wavy hair in a claw clip, oversized grey hoodie, black joggers,
     grey socks.
   - "Her": same face, hair, clip and hoodie, but barefoot, sleeves pulled over
     her hands, too-wide smile, skin shaded in the cool phone blue `#B4C7DC`.
-- `profile.py` — profile view holding the phone, and the `phone_frame` prop
-  (dark rounded frame `#0D0F1C`).
+  - `phone_frame` — dark rounded phone frame `#0D0F1C`.
 - `hall.py` — the hallway at night: teal wallpaper, wainscot, floorboards,
   runner rug, bedroom door with brass handle and cold light under it,
   staircase, amber hall lamp. Pieces (`bedroom_door`, `stairs`, `runner_rug`,

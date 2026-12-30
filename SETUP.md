@@ -10,7 +10,7 @@
 | librsvg (`rsvg-convert`) | 2.63.5 (preinstalled, Homebrew) | OK |
 | espeak-ng | 1.52.0 (preinstalled, Homebrew) | OK |
 | PyTorch (CPU) | Not installed | `torch 2.6.0` CPU wheel from `https://download.pytorch.org/whl/cpu` into `.venv/`. |
-| Kokoro | Not installed | `kokoro 0.9.4`, `soundfile`, `librosa 1.0.1`, `pillow` into `.venv/`. |
+| Kokoro | Not installed | `kokoro 0.9.4`, `soundfile`, `librosa`, `pillow` into `.venv/`. |
 | Fonts | Anton + Inter already in `~/Library/Fonts` | OK; `fc-cache -f` run. |
 | GitHub repo | `S2animations/the-nicer-one` did not exist | Created (public). |
 
