@@ -193,3 +193,190 @@ def head(eyes="open", mouth="neutral", brows="neutral", cx=0, cy=0, s=1.0, uid="
                path("M -4,22 Q 1,25 5,22", "none", P["SKIN_SH"], 3.5), id=f"{uid}-nose"))
     A.append(mouth_layer(mouth, P, uid))
     return g("".join(A), id=f"{uid}-head", transform=f"translate({cx},{cy}) scale({s})")
+
+
+# ---- feet -------------------------------------------------------------------
+def _foot_pair(P, uid):
+    bottom = path("M -52,0 L 52,0 C 58,16 62,30 56,42 C 42,54 -14,56 -44,50 "
+                  "C -62,44 -64,28 -56,14 C -54,8 -53,4 -52,0 Z", P["FOOT"], OUTLINE, 6)
+    bottom += path("M -56,16 C -64,28 -62,44 -44,50 C -30,54 0,55 20,53 C -8,46 -36,38 -56,16 Z",
+                   P["FOOT_SH"], None, 0)
+    for (tx, ty, rx, ry) in [(-44, 48, 9, 8), (-27, 52, 8, 7), (-11, 54, 7.5, 6.5),
+                             (4, 54, 7, 6), (18, 53, 6.5, 5.5)]:
+        bottom += ellipse(tx, ty, rx, ry, P["FOOT"], OUTLINE, 4)
+    bottom += path("M -20,22 Q 0,30 22,24", "none", P["FOOT_SH"], 4)
+    bottom += rect(-30, -28, 60, 28, P["FOOT"], stroke=None, sw=None)
+    Lg = g(bottom, id=f"{uid}-foot-l", transform="translate(-84,826)")
+    Rg = g(f'<g transform="scale(-1,1)">{bottom}</g>', id=f"{uid}-foot-r", transform="translate(84,826)")
+    return g(Lg + Rg, id=f"{uid}-feet")
+
+
+# ---- full body (front) ------------------------------------------------------
+def figure_full(cx=0, cy=0, s=1.0, uid="full", who="you", eyes="open", mouth="neutral",
+                brows="neutral", glow=True, phone=False):
+    P = pal(who)
+    A, D = [], []
+    if glow:
+        D.append(rg(f"{uid}-glow", [(0, PHONE, 0.8), (0.45, PHONE, 0.3), (1, PHONE, 0)]))
+    if phone:
+        D.append(lg(f"{uid}-screen", [(0, "#EAF4FC"), (1, "#A9C9DF")], x1=0, y1=0, x2=0, y2=1))
+    if glow and phone:
+        A.append(circle(0, 300, 330, f"url(#{uid}-glow)", None, 0))
+    A.append(ellipse(0, 884, 160, 14, "#0A0C12", None, 0, opacity=0.6))
+    jog = path("M -140,430 L 140,430 C 146,520 140,640 130,744 L 122,806 L 30,806 "
+               "C 30,744 26,664 16,576 L 0,546 L -16,576 C -26,664 -30,744 -30,806 "
+               "L -122,806 L -130,744 C -140,640 -146,520 -140,430 Z", P["JOGGERS"], OUTLINE, 6)
+    jog += path("M 140,430 C 146,520 140,640 130,744 L 122,806 L 86,806 "
+                "C 96,700 96,560 88,430 Z", P["JOGGERS_SH"], None, 0)
+    jog += path("M -118,520 C -124,610 -118,720 -110,796 C -118,720 -114,610 -106,520 Z",
+                "#2A2D3C", None, 0)
+    jog += line(0, 512, 0, 546, OUTLINE, 4.5)
+    jog += path("M -122,526 Q -100,544 -74,550 M 122,526 Q 100,544 74,550", "none", "#33374A", 4)
+    jog += path("M -74,540 Q -70,620 -72,740 M 74,540 Q 70,620 72,740", "none", "#2A2D3C", 4)
+    A.append(g(jog, id=f"{uid}-joggers"))
+    cuffs = path("M -124,800 L -28,800 L -30,826 L -122,826 Z", "#262938", OUTLINE, 5)
+    cuffs += path("M 28,800 L 124,800 L 122,826 L 30,826 Z", "#262938", OUTLINE, 5)
+    cuffs += line(-116, 813, -36, 813, "#40445A", 3) + line(36, 813, 116, 813, "#40445A", 3)
+    A.append(g(cuffs, id=f"{uid}-cuffs"))
+    if P["IS_HER"]:
+        A.append(_foot_pair(P, uid))
+    else:
+        sock = (path("M -52,0 L 52,0 C 58,16 62,30 56,42 C 42,54 -14,56 -44,50 "
+                     "C -62,44 -64,28 -56,14 C -54,8 -53,4 -52,0 Z", P["SOCK"], OUTLINE, 6) +
+                path("M 0,0 L 52,0 C 58,16 62,30 56,42 C 44,52 10,55 -12,54 C 8,40 8,18 0,0 Z",
+                     P["SOCK_SH"], None, 0) +
+                path("M -58,20 Q -6,30 58,20", "none", P["SOCK_SH"], 4) +
+                path("M -36,2 L -36,22 M 0,2 L 0,26 M 36,2 L 36,22", "none", P["SOCK_SH"], 3.5))
+        A.append(g(g(f'<g transform="translate(-84,826)">{sock}</g>', id=f"{uid}-sock-l") +
+                   g(f'<g transform="translate(84,826) scale(-1,1)">{sock}</g>', id=f"{uid}-sock-r"),
+                   id=f"{uid}-socks"))
+    sl = path("M -154,176 C -200,190 -234,238 -244,306 C -248,352 -244,398 -238,436 "
+              "L -170,440 C -172,398 -174,348 -174,300 C -174,252 -166,212 -146,188 Z",
+              P["HOODIE"], OUTLINE, 6)
+    sl += path("M -200,224 C -222,254 -234,290 -238,328 C -242,364 -240,402 -236,432 "
+               "L -220,433 C -224,396 -224,352 -218,316 C -212,274 -194,240 -178,214 Z",
+               P["HOODIE_HI"], None, 0)
+    sr = path("M 154,176 C 200,190 234,238 244,306 C 248,352 244,398 238,436 "
+              "L 170,440 C 172,398 174,348 174,300 C 174,252 166,212 146,188 Z",
+              P["HOODIE"], OUTLINE, 6)
+    sr += path("M 200,210 C 224,244 240,286 244,330 C 246,366 244,402 238,436 "
+               "L 216,437 C 224,396 226,344 220,296 C 214,254 200,224 182,204 Z",
+               P["HOODIE_SH"], None, 0)
+    A.append(g(sl + sr, id=f"{uid}-sleeves"))
+
+    def rib_cuff(x0, y0, x1, y1, iid):
+        cw = rect(x0, y0, x1 - x0, 24, P["HOODIE_SH"], rx=8, stroke=OUTLINE, sw=5)
+        cw += "".join(line(x, y0 + 5, x, y1 - 3, P["HOODIE_HI"], 3.5) for x in range(x0 + 12, x1 - 8, 12))
+        return g(cw, id=iid)
+    A.append(rib_cuff(-244, 426, -168, 450, f"{uid}-cuff-l"))
+    A.append(rib_cuff(168, 426, 244, 450, f"{uid}-cuff-r"))
+    body = path("M -58,156 L -166,180 C -182,200 -190,236 -192,290 C -194,350 -188,440 -180,500 "
+                "C -110,522 110,522 180,500 C 188,440 194,350 192,290 C 190,236 182,200 166,180 "
+                "L 58,156 Z", P["HOODIE"], OUTLINE, 6)
+    body += path("M 192,260 C 194,340 188,440 180,500 C 152,508 126,513 96,515 "
+                 "C 132,446 146,332 122,194 C 158,208 188,228 192,260 Z", P["HOODIE_SH"], None, 0)
+    body += path("M -176,214 C -186,288 -186,390 -178,474 C -172,394 -166,296 -152,226 Z",
+                 P["HOODIE_HI"], None, 0)
+    body += path("M -110,396 C -64,386 64,386 110,396 L 124,478 C 62,494 -62,494 -124,478 Z",
+                 P["HOODIE_SH"], OUTLINE, 5)
+    body += path("M -88,396 L -74,478 M 88,396 L 74,478", "none", OUTLINE, 4.5, opacity=0.55)
+    body += path("M -182,474 C -112,494 112,494 182,474 L 180,500 C 110,522 -110,522 -180,500 Z",
+                 P["HOODIE_SH"], OUTLINE, 5)
+    body += "".join(line(x, 482 + 9 * (1 - (x / 185.0) ** 2), x, 499 + 11 * (1 - (x / 185.0) ** 2),
+                         P["HOODIE_HI"], 3.5) for x in range(-154, 158, 28))
+    body += path("M -58,160 L -92,176 L -18,300 L 0,262 Z", P["HOODIE_HI"], OUTLINE, 5)
+    body += path("M 58,160 L 92,176 L 18,300 L 0,262 Z", P["HOODIE_HI"], OUTLINE, 5)
+    body += line(-22, 300, -26, 372, P["DRAW"], 6) + line(22, 300, 26, 372, P["DRAW"], 6)
+    body += rect(-32, 368, 12, 22, OUTLINE, rx=4, stroke=None, sw=None)
+    body += rect(20, 368, 12, 22, OUTLINE, rx=4, stroke=None, sw=None)
+    A.append(g(body, id=f"{uid}-hoodie-body"))
+    for sx, iid in ((-1, "l"), (1, "r")):
+        if who == "her":
+            m = ellipse(sx * 204, 474, 30, 38, P["HOODIE"], OUTLINE, 6)
+            m += path(f"M {sx*204-22},470 Q {sx*204},{484} {sx*204+22},470", "none", P["HOODIE_SH"], 5)
+            m += path(f"M {sx*204-10},492 Q {sx*204},{498} {sx*204+10},492", "none", OUTLINE, 4, opacity=0.45)
+            A.append(g(m, id=f"{uid}-sleeve-hand-{iid}"))
+        else:
+            m = ellipse(sx * 205, 468, 21, 28, P["SKIN"], OUTLINE, 6)
+            m += ellipse(sx * 205 - sx * 17, 462, 8, 14, P["SKIN"], OUTLINE, 4.5)
+            m += path(f"M {sx*205-10},472 Q {sx*205},484 {sx*205+10},476", "none", P["SKIN_SH"], 4)
+            if phone and sx == 1:
+                D.append(lg(f"{uid}-screen", [(0, "#EAF4FC"), (1, "#A9C9DF")], x1=0, y1=0, x2=0, y2=1))
+                ph = rect(-27, -50, 54, 100, "#0D0F1C", rx=11, stroke=OUTLINE, sw=6)
+                ph += rect(-19, -40, 38, 72, f"url(#{uid}-screen)", rx=5, stroke=None, sw=None)
+                A.append(g(ph, id=f"{uid}-phone-full", transform="translate(212,470) rotate(9)"))
+                A.append(g(m, id=f"{uid}-hand-{iid}", transform="translate(6,-10)"))
+            else:
+                A.append(g(m, id=f"{uid}-hand-{iid}"))
+    A.append(head(eyes, mouth, brows, 0, 0, 1.0, uid, who=who, hoodie=False))
+    inner = (f"<defs>{''.join(D)}</defs>" if D else "") + "".join(A)
+    return g(inner, id=f"{uid}-figure-full", transform=f"translate({cx},{cy}) scale({s})")
+
+
+# ---- back view --------------------------------------------------------------
+def figure_back(cx=0, cy=0, s=1.0, uid="back", who="you", phone=True, glow=True):
+    P = pal(who)
+    A, D = [], []
+    if glow:
+        D.append(rg(f"{uid}-glow", [(0, PHONE, 0.78), (0.45, PHONE, 0.3), (1, PHONE, 0)]))
+    if phone:
+        D.append(lg(f"{uid}-screen", [(0, "#EAF4FC"), (1, "#A9C9DF")], x1=0, y1=0, x2=0, y2=1))
+    A.append(ellipse(-96, 6, 13, 22, P["SKIN"], OUTLINE, 6) + ellipse(96, 6, 13, 22, P["SKIN"], OUTLINE, 6))
+    A.append(g(path("M -122,330 L 122,330 C 130,420 132,560 126,804 L 18,804 L 0,486 L -18,804 L -126,804 "
+                    "C -132,560 -130,420 -122,330 Z", P["JOGGERS"], OUTLINE, 6) +
+               path("M 122,330 L 82,330 C 88,440 88,600 84,804 L 126,804 C 132,560 130,420 122,330 Z",
+                    P["JOGGERS_SH"], None, 0) +
+               line(0, 380, 0, 486, OUTLINE, 5) +
+               path("M -74,360 Q -52,384 -30,392 M 74,360 Q 52,384 30,392", "none", OUTLINE, 5),
+               id=f"{uid}-joggers"))
+    sock = (path("M -52,0 L 52,0 L 58,36 C 52,50 20,56 -10,54 C -40,52 -64,46 -62,30 Z",
+                 P["SOCK"], OUTLINE, 6) +
+            path("M 0,0 L 52,0 L 58,36 C 50,48 22,54 -4,54 C 14,36 10,16 0,0 Z", P["SOCK_SH"], None, 0) +
+            path("M 40,18 C 46,30 44,44 34,52", "none", P["SOCK_SH"], 4))
+    if who == "her":
+        sock = (path("M -52,0 L 52,0 L 58,36 C 52,50 20,56 -10,54 C -40,52 -64,46 -62,30 Z",
+                     P["FOOT"], OUTLINE, 6) +
+                path("M 0,0 L 52,0 L 58,36 C 50,48 22,54 -4,54 C 14,36 10,16 0,0 Z", P["FOOT_SH"], None, 0) +
+                path("M -58,46 Q -2,58 54,46", "none", P["FOOT_SH"], 4))
+    A.append(g(g(f'<g transform="translate(-72,804)">{sock}</g>', id=f"{uid}-sock-l") +
+               g(f'<g transform="translate(72,804)">{sock}</g>', id=f"{uid}-sock-r"), id=f"{uid}-socks-back"))
+    body = path("M -208,372 C -204,240 -150,156 -58,128 L -36,110 L 36,110 L 58,128 "
+                "C 150,156 204,240 208,372 L 208,486 L -208,486 Z", P["HOODIE"], OUTLINE, 6)
+    body += path("M 208,372 C 204,240 150,156 58,128 L 40,132 C 104,164 152,250 160,372 L 160,486 "
+                 "L 208,486 Z", P["HOODIE_SH"], None, 0)
+    body += path("M -208,474 L 208,474 L 208,500 L -208,500 Z", P["HOODIE_SH"], OUTLINE, 6)
+    body += "".join(line(x, 480, x, 498, P["HOODIE_HI"], 3.5) for x in range(-190, 200, 26))
+    A.append(g(body, id=f"{uid}-hoodie-back"))
+    A.append(g(path("M -118,156 C -110,104 -54,86 0,86 C 54,86 110,104 118,156 "
+                    "C 92,198 56,212 0,212 C -56,212 -92,198 -118,156 Z", P["HOODIE_SH"], OUTLINE, 6) +
+               path("M -88,152 C -80,120 -44,108 0,108 C 44,108 80,120 88,152 "
+                    "C 66,178 40,188 0,188 C -40,188 -66,178 -88,152 Z", P["HOODIE_HI"], OUTLINE, 5) +
+               path("M -60,152 C -44,140 -20,160 0,148 C 20,160 44,140 60,152", "none", OUTLINE, 4, opacity=0.5),
+               id=f"{uid}-hood-down"))
+    if phone:
+        arm = path("M 138,170 C 188,192 218,250 232,302 L 180,320 C 166,272 146,228 116,198 Z",
+                   P["HOODIE"], OUTLINE, 6)
+        fore = path("M 190,314 C 220,326 246,316 258,292 L 276,242 L 228,228 L 212,280 Z",
+                    P["HOODIE_SH"], OUTLINE, 6)
+        hand = ellipse(246, 252, 22, 27, P["HOODIE"] if who == "her" else P["SKIN"], OUTLINE, 6)
+        phone_svg = g(rect(-27, -52, 54, 104, "#0D0F1C", rx=11, stroke=OUTLINE, sw=6) +
+                      rect(-19, -42, 38, 76, f"url(#{uid}-screen)", rx=5, stroke=None, sw=None) +
+                      circle(0, 42, 5, None, OUTLINE, 3.5),
+                      id=f"{uid}-phone", transform="translate(252,234) rotate(10)")
+        fingers = "" if who == "her" else "".join(
+            ellipse(222, y, 8, 12, P["SKIN"], OUTLINE, 4.5) for y in (226, 242, 258, 273))
+        A.append(g(arm + fore + hand + phone_svg + fingers, id=f"{uid}-phone-arm"))
+        if glow:
+            A.append(circle(252, 234, 124, f"url(#{uid}-glow)", None, 0))
+    A.append(g(path("M 0,-160 C -78,-160 -124,-104 -124,-34 C -128,-8 -140,10 -126,34 "
+                    "C -136,58 -116,84 -96,96 C -98,122 -70,138 -48,132 C -40,152 -14,154 0,140 "
+                    "C 14,154 40,152 48,132 C 70,138 98,122 96,96 C 116,84 136,58 126,34 "
+                    "C 140,10 128,-8 124,-34 C 124,-104 78,-160 0,-160 Z", P["HAIR"], OUTLINE, 6) +
+               path("M -62,-116 C -34,-140 10,-146 44,-128", "none", P["HAIR_HI"], 7) +
+               path("M -92,-42 C -98,-10 -92,22 -80,48", "none", P["HAIR_HI"], 6) +
+               path("M 76,-100 C 96,-80 104,-50 100,-24", "none", P["HAIR_HI"], 5) +
+               path("M -8,-146 C -18,-84 -22,-12 -10,58", "none", P["HAIR_SH"], 5),
+               id=f"{uid}-hair-back-head"))
+    A.append(claw_clip(uid, x=46, y=-112, rot=-18))
+    inner = (f"<defs>{''.join(D)}</defs>" if D else "") + "".join(A)
+    return g(inner, id=f"{uid}-figure-back", transform=f"translate({cx},{cy}) scale({s})")
