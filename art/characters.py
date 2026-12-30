@@ -42,6 +42,7 @@ def _eye(kind, P, uid, gaze=0.0):
                   "C 28,14 15,21 0,21 C -15,21 -28,13 -33,2 Z")
         gx, gy, ir, pr, hr = gaze, 0.0, 10.5, 4.8, 3.4
     else:
+        # almond eye with a heavy lid
         sclera = ("M -33,1 C -27,-11 -13,-19 0,-19 C 15,-19 27,-10 32,0 "
                   "C 27,11 15,17 0,17 C -14,17 -27,11 -33,1 Z")
         gx, gy, ir, pr, hr = gaze, 1.5, 12.0, 6.0, 4.0
@@ -140,12 +141,14 @@ def head(eyes="open", mouth="neutral", brows="neutral", cx=0, cy=0, s=1.0, uid="
          who="you", hoodie=True, clip=True):
     P = pal(who)
     A = []
+    # back hair: dark and wavy
     A.append(g(path("M 0,-168 C -80,-168 -132,-112 -134,-36 C -138,-10 -152,10 -136,34 "
                     "C -150,58 -128,86 -108,98 C -114,126 -84,146 -60,138 C -52,160 -22,160 -8,146 "
                     "C 8,162 40,158 50,138 C 78,144 102,126 98,100 C 124,88 142,58 130,34 "
                     "C 148,12 136,-10 134,-36 C 132,-112 80,-168 0,-168 Z", P["HAIR"], OUTLINE, 6),
                id=f"{uid}-hair-back"))
     if hoodie:
+        # oversized grey hoodie: shoulders, hood lump and drawstrings
         A.append(g(ellipse(0, 162, 136, 46, P["HOODIE_SH"], OUTLINE, 6), id=f"{uid}-hood-lump"))
         body = path("M -232,372 C -228,256 -172,188 -60,162 L 60,162 C 172,188 228,256 232,372 Z",
                     P["HOODIE"], OUTLINE, 6)
@@ -158,17 +161,20 @@ def head(eyes="open", mouth="neutral", brows="neutral", cx=0, cy=0, s=1.0, uid="
         body += line(-6, 262, -8, 330, P["DRAW"], 6) + line(6, 262, 8, 330, P["DRAW"], 6)
         body += line(-8, 330, -8, 350, OUTLINE, 6) + line(8, 330, 8, 350, OUTLINE, 6)
         A.append(g(body, id=f"{uid}-hoodie"))
+    # neck
     A.append(g(path("M -36,86 L -46,168 L 0,248 L 46,168 L 36,86 Z", P["SKIN"], OUTLINE, 6) +
                path("M -38,96 L -43,140 Q 0,164 43,140 L 38,96 Z", P["SKIN_SH"], None, 0),
                id=f"{uid}-neck"))
     ear = ellipse(-96, 16, 14, 22, P["SKIN"], OUTLINE, 6) + path("M -98,8 Q -88,16 -96,26", "none", P["SKIN_SH"], 4)
     A.append(g(ear + f'<g transform="scale(-1,1)">{ear}</g>', id=f"{uid}-ears"))
+    # face: flat fill + one darker shadow shape
     face = path("M 0,-122 C -54,-122 -92,-84 -94,-24 C -96,30 -80,78 -40,104 "
                 "C -22,116 22,116 40,104 C 80,78 96,30 94,-24 C 92,-84 54,-122 0,-122 Z",
                 P["SKIN"], OUTLINE, 6)
     face += path("M 94,-40 C 96,14 82,76 40,104 C 54,68 62,22 60,-12 C 58,-46 46,-80 22,-108 "
                  "C 66,-98 92,-74 94,-40 Z", P["SKIN_SH"], None, 0)
     if P["IS_HER"]:
+        # cool phone-blue hollows under the eyes
         face += ellipse(-42, 12, 32, 17, P["SKIN_SH"], None, 0, opacity=0.55)
         face += ellipse(42, 12, 32, 17, P["SKIN_SH"], None, 0, opacity=0.55)
     face += ellipse(-60, 32, 15, 8, P["BLUSH"], None, 0, opacity=0.6)
@@ -176,6 +182,7 @@ def head(eyes="open", mouth="neutral", brows="neutral", cx=0, cy=0, s=1.0, uid="
     face += circle(-9, 10, 2.2, P["SKIN_SH"], None, 0) + circle(0, 14, 2.2, P["SKIN_SH"], None, 0)
     face += circle(9, 10, 2.2, P["SKIN_SH"], None, 0)
     A.append(g(face, id=f"{uid}-face"))
+    # front hair: wavy, side-swept, with claw clip
     A.append(g(path("M -116,-18 C -124,-98 -76,-162 0,-162 C 76,-162 124,-98 116,-18 "
                     "C 108,-46 96,-64 78,-76 C 60,-90 38,-92 18,-102 C -6,-114 -38,-112 -62,-98 "
                     "C -84,-84 -100,-72 -110,-48 C -113,-38 -115,-28 -116,-18 Z", P["HAIR"], OUTLINE, 6) +
@@ -196,18 +203,32 @@ def head(eyes="open", mouth="neutral", brows="neutral", cx=0, cy=0, s=1.0, uid="
 
 
 # ---- feet -------------------------------------------------------------------
-def _foot_pair(P, uid):
+def foot(fill, fill_sh, uid, side=-1, bare=False):
+    """One foot seen from the front. side=-1 is the viewer's left foot."""
+    t = ""
     bottom = path("M -52,0 L 52,0 C 58,16 62,30 56,42 C 42,54 -14,56 -44,50 "
-                  "C -62,44 -64,28 -56,14 C -54,8 -53,4 -52,0 Z", P["FOOT"], OUTLINE, 6)
+                  "C -62,44 -64,28 -56,14 C -54,8 -53,4 -52,0 Z", fill, OUTLINE, 6)
     bottom += path("M -56,16 C -64,28 -62,44 -44,50 C -30,54 0,55 20,53 C -8,46 -36,38 -56,16 Z",
-                   P["FOOT_SH"], None, 0)
-    for (tx, ty, rx, ry) in [(-44, 48, 9, 8), (-27, 52, 8, 7), (-11, 54, 7.5, 6.5),
-                             (4, 54, 7, 6), (18, 53, 6.5, 5.5)]:
-        bottom += ellipse(tx, ty, rx, ry, P["FOOT"], OUTLINE, 4)
-    bottom += path("M -20,22 Q 0,30 22,24", "none", P["FOOT_SH"], 4)
-    bottom += rect(-30, -28, 60, 28, P["FOOT"], stroke=None, sw=None)
-    Lg = g(bottom, id=f"{uid}-foot-l", transform="translate(-84,826)")
-    Rg = g(f'<g transform="scale(-1,1)">{bottom}</g>', id=f"{uid}-foot-r", transform="translate(84,826)")
+                   fill_sh, None, 0)
+    if bare:
+        for i, (tx, ty, rx, ry) in enumerate([(-44, 48, 9, 8), (-27, 52, 8, 7), (-11, 54, 7.5, 6.5),
+                                              (4, 54, 7, 6), (18, 53, 6.5, 5.5)]):
+            bottom += ellipse(tx, ty, rx, ry, fill, OUTLINE, 4)
+        bottom += path("M -20,22 Q 0,30 22,24", "none", fill_sh, 4)
+        ankle = path("M -30,-26 L 30,-26 L 34,-2 L -34,-2 Z", fill, None, 0)
+        bottom += ankle
+    else:
+        bottom += path("M -52,4 L -34,4 L -34,16 L -54,16 Z", fill_sh, None, 0)
+        bottom += path("M 54,12 C 58,22 60,30 56,40", "none", fill_sh, 5)
+        bottom += path("M -36,0 L -36,14 M 0,0 L 0,12 M 36,0 L 36,14", "none", fill_sh, 3.5)
+    return f'<g transform="translate(0,0) scale({-side * (1 if side == 1 else 1)},1)">{bottom}</g>' if False else bottom
+
+
+def _foot_pair(P, uid):
+    L = foot(P["FOOT"], P["FOOT_SH"], f"{uid}-fl", bare=P["IS_HER"])
+    R = foot(P["FOOT"], P["FOOT_SH"], f"{uid}-fr", bare=P["IS_HER"])
+    Lg = g(L, id=f"{uid}-foot-l", transform="translate(-84,826)")
+    Rg = g(f'<g transform="scale(-1,1)">{R}</g>', id=f"{uid}-foot-r", transform="translate(84,826)")
     return g(Lg + Rg, id=f"{uid}-feet")
 
 
@@ -220,9 +241,12 @@ def figure_full(cx=0, cy=0, s=1.0, uid="full", who="you", eyes="open", mouth="ne
         D.append(rg(f"{uid}-glow", [(0, PHONE, 0.8), (0.45, PHONE, 0.3), (1, PHONE, 0)]))
     if phone:
         D.append(lg(f"{uid}-screen", [(0, "#EAF4FC"), (1, "#A9C9DF")], x1=0, y1=0, x2=0, y2=1))
+
     if glow and phone:
         A.append(circle(0, 300, 330, f"url(#{uid}-glow)", None, 0))
     A.append(ellipse(0, 884, 160, 14, "#0A0C12", None, 0, opacity=0.6))
+
+    # black joggers, tapered with cuffs
     jog = path("M -140,430 L 140,430 C 146,520 140,640 130,744 L 122,806 L 30,806 "
                "C 30,744 26,664 16,576 L 0,546 L -16,576 C -26,664 -30,744 -30,806 "
                "L -122,806 L -130,744 C -140,640 -146,520 -140,430 Z", P["JOGGERS"], OUTLINE, 6)
@@ -238,8 +262,10 @@ def figure_full(cx=0, cy=0, s=1.0, uid="full", who="you", eyes="open", mouth="ne
     cuffs += path("M 28,800 L 124,800 L 122,826 L 30,826 Z", "#262938", OUTLINE, 5)
     cuffs += line(-116, 813, -36, 813, "#40445A", 3) + line(36, 813, 116, 813, "#40445A", 3)
     A.append(g(cuffs, id=f"{uid}-cuffs"))
+
+    # grey socks (you) or bare feet (her) — same ankles
     if P["IS_HER"]:
-        A.append(_foot_pair(P, uid))
+        socks = ""
     else:
         sock = (path("M -52,0 L 52,0 C 58,16 62,30 56,42 C 42,54 -14,56 -44,50 "
                      "C -62,44 -64,28 -56,14 C -54,8 -53,4 -52,0 Z", P["SOCK"], OUTLINE, 6) +
@@ -247,9 +273,15 @@ def figure_full(cx=0, cy=0, s=1.0, uid="full", who="you", eyes="open", mouth="ne
                      P["SOCK_SH"], None, 0) +
                 path("M -58,20 Q -6,30 58,20", "none", P["SOCK_SH"], 4) +
                 path("M -36,2 L -36,22 M 0,2 L 0,26 M 36,2 L 36,22", "none", P["SOCK_SH"], 3.5))
-        A.append(g(g(f'<g transform="translate(-84,826)">{sock}</g>', id=f"{uid}-sock-l") +
-                   g(f'<g transform="translate(84,826) scale(-1,1)">{sock}</g>', id=f"{uid}-sock-r"),
-                   id=f"{uid}-socks"))
+        socks = g(g(f'<g transform="translate(-84,826)">{sock}</g>', id=f"{uid}-sock-l") +
+                  g(f'<g transform="translate(84,826) scale(-1,1)">{sock}</g>', id=f"{uid}-sock-r"),
+                  id=f"{uid}-socks")
+    if socks:
+        A.append(socks)
+    if who == "her":
+        A.append(_foot_pair(P, uid))
+
+    # sleeves (oversized, drop shoulders)
     sl = path("M -154,176 C -200,190 -234,238 -244,306 C -248,352 -244,398 -238,436 "
               "L -170,440 C -172,398 -174,348 -174,300 C -174,252 -166,212 -146,188 Z",
               P["HOODIE"], OUTLINE, 6)
@@ -270,6 +302,8 @@ def figure_full(cx=0, cy=0, s=1.0, uid="full", who="you", eyes="open", mouth="ne
         return g(cw, id=iid)
     A.append(rib_cuff(-244, 426, -168, 450, f"{uid}-cuff-l"))
     A.append(rib_cuff(168, 426, 244, 450, f"{uid}-cuff-r"))
+
+    # hoodie body (oversized, hoodie hem at the hips)
     body = path("M -58,156 L -166,180 C -182,200 -190,236 -192,290 C -194,350 -188,440 -180,500 "
                 "C -110,522 110,522 180,500 C 188,440 194,350 192,290 C 190,236 182,200 166,180 "
                 "L 58,156 Z", P["HOODIE"], OUTLINE, 6)
@@ -277,24 +311,29 @@ def figure_full(cx=0, cy=0, s=1.0, uid="full", who="you", eyes="open", mouth="ne
                  "C 132,446 146,332 122,194 C 158,208 188,228 192,260 Z", P["HOODIE_SH"], None, 0)
     body += path("M -176,214 C -186,288 -186,390 -178,474 C -172,394 -166,296 -152,226 Z",
                  P["HOODIE_HI"], None, 0)
+    # kangaroo pocket
     body += path("M -110,396 C -64,386 64,386 110,396 L 124,478 C 62,494 -62,494 -124,478 Z",
                  P["HOODIE_SH"], OUTLINE, 5)
     body += path("M -88,396 L -74,478 M 88,396 L 74,478", "none", OUTLINE, 4.5, opacity=0.55)
+    # hem band
     body += path("M -182,474 C -112,494 112,494 182,474 L 180,500 C 110,522 -110,522 -180,500 Z",
                  P["HOODIE_SH"], OUTLINE, 5)
     body += "".join(line(x, 482 + 9 * (1 - (x / 185.0) ** 2), x, 499 + 11 * (1 - (x / 185.0) ** 2),
                          P["HOODIE_HI"], 3.5) for x in range(-154, 158, 28))
+    # collar V and drawstrings
     body += path("M -58,160 L -92,176 L -18,300 L 0,262 Z", P["HOODIE_HI"], OUTLINE, 5)
     body += path("M 58,160 L 92,176 L 18,300 L 0,262 Z", P["HOODIE_HI"], OUTLINE, 5)
     body += line(-22, 300, -26, 372, P["DRAW"], 6) + line(22, 300, 26, 372, P["DRAW"], 6)
     body += rect(-32, 368, 12, 22, OUTLINE, rx=4, stroke=None, sw=None)
     body += rect(20, 368, 12, 22, OUTLINE, rx=4, stroke=None, sw=None)
     A.append(g(body, id=f"{uid}-hoodie-body"))
+
+    # hands: your hands, or her sleeves pulled over her hands
     for sx, iid in ((-1, "l"), (1, "r")):
         if who == "her":
             m = ellipse(sx * 204, 474, 30, 38, P["HOODIE"], OUTLINE, 6)
-            m += path(f"M {sx*204-22},470 Q {sx*204},{484} {sx*204+22},470", "none", P["HOODIE_SH"], 5)
-            m += path(f"M {sx*204-10},492 Q {sx*204},{498} {sx*204+10},492", "none", OUTLINE, 4, opacity=0.45)
+            m += path(f"M {sx*204-22},{470} Q {sx*204},{484} {sx*204+22},{470}", "none", P["HOODIE_SH"], 5)
+            m += path(f"M {sx*204-10},{492} Q {sx*204},{498} {sx*204+10},{492}", "none", OUTLINE, 4, opacity=0.45)
             A.append(g(m, id=f"{uid}-sleeve-hand-{iid}"))
         else:
             m = ellipse(sx * 205, 468, 21, 28, P["SKIN"], OUTLINE, 6)
@@ -308,6 +347,7 @@ def figure_full(cx=0, cy=0, s=1.0, uid="full", who="you", eyes="open", mouth="ne
                 A.append(g(m, id=f"{uid}-hand-{iid}", transform="translate(6,-10)"))
             else:
                 A.append(g(m, id=f"{uid}-hand-{iid}"))
+
     A.append(head(eyes, mouth, brows, 0, 0, 1.0, uid, who=who, hoodie=False))
     inner = (f"<defs>{''.join(D)}</defs>" if D else "") + "".join(A)
     return g(inner, id=f"{uid}-figure-full", transform=f"translate({cx},{cy}) scale({s})")
@@ -322,6 +362,7 @@ def figure_back(cx=0, cy=0, s=1.0, uid="back", who="you", phone=True, glow=True)
     if phone:
         D.append(lg(f"{uid}-screen", [(0, "#EAF4FC"), (1, "#A9C9DF")], x1=0, y1=0, x2=0, y2=1))
     A.append(ellipse(-96, 6, 13, 22, P["SKIN"], OUTLINE, 6) + ellipse(96, 6, 13, 22, P["SKIN"], OUTLINE, 6))
+    # joggers from behind
     A.append(g(path("M -122,330 L 122,330 C 130,420 132,560 126,804 L 18,804 L 0,486 L -18,804 L -126,804 "
                     "C -132,560 -130,420 -122,330 Z", P["JOGGERS"], OUTLINE, 6) +
                path("M 122,330 L 82,330 C 88,440 88,600 84,804 L 126,804 C 132,560 130,420 122,330 Z",
@@ -329,6 +370,7 @@ def figure_back(cx=0, cy=0, s=1.0, uid="back", who="you", phone=True, glow=True)
                line(0, 380, 0, 486, OUTLINE, 5) +
                path("M -74,360 Q -52,384 -30,392 M 74,360 Q 52,384 30,392", "none", OUTLINE, 5),
                id=f"{uid}-joggers"))
+    # socks / bare ankles before the hoodie hem
     sock = (path("M -52,0 L 52,0 L 58,36 C 52,50 20,56 -10,54 C -40,52 -64,46 -62,30 Z",
                  P["SOCK"], OUTLINE, 6) +
             path("M 0,0 L 52,0 L 58,36 C 50,48 22,54 -4,54 C 14,36 10,16 0,0 Z", P["SOCK_SH"], None, 0) +
@@ -340,6 +382,7 @@ def figure_back(cx=0, cy=0, s=1.0, uid="back", who="you", phone=True, glow=True)
                 path("M -58,46 Q -2,58 54,46", "none", P["FOOT_SH"], 4))
     A.append(g(g(f'<g transform="translate(-72,804)">{sock}</g>', id=f"{uid}-sock-l") +
                g(f'<g transform="translate(72,804)">{sock}</g>', id=f"{uid}-sock-r"), id=f"{uid}-socks-back"))
+    # oversized hoodie from behind: hood lump, no logo
     body = path("M -208,372 C -204,240 -150,156 -58,128 L -36,110 L 36,110 L 58,128 "
                 "C 150,156 204,240 208,372 L 208,486 L -208,486 Z", P["HOODIE"], OUTLINE, 6)
     body += path("M 208,372 C 204,240 150,156 58,128 L 40,132 C 104,164 152,250 160,372 L 160,486 "
@@ -368,6 +411,7 @@ def figure_back(cx=0, cy=0, s=1.0, uid="back", who="you", phone=True, glow=True)
         A.append(g(arm + fore + hand + phone_svg + fingers, id=f"{uid}-phone-arm"))
         if glow:
             A.append(circle(252, 234, 124, f"url(#{uid}-glow)", None, 0))
+    # wavy hair from behind with the claw clip
     A.append(g(path("M 0,-160 C -78,-160 -124,-104 -124,-34 C -128,-8 -140,10 -126,34 "
                     "C -136,58 -116,84 -96,96 C -98,122 -70,138 -48,132 C -40,152 -14,154 0,140 "
                     "C 14,154 40,152 48,132 C 70,138 98,122 96,96 C 116,84 136,58 126,34 "
