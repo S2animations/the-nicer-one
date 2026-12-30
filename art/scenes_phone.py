@@ -239,22 +239,37 @@ def s02_2():
 
 
 # ---- line 4: eyes snap open, too-wide smile (on screen) ----------------------
+def s04_1a():
+    return _bed_feed("s04_1a", "closed", "neutral", "neutral", 1.8, (540, 500), 0, 790, "00:07", spread=False)
+
+
 def s04_1():
     return _bed_feed("s04_1", "wide", "too_wide", "raised", 1.8, (540, 500), 0, 790, "00:08", spread=False)
 
 
+def s04_1_blink():
+    return _bed_feed("s04_1_blink", "closed", "too_wide", "raised", 1.8, (540, 500), 0, 790, "00:08", spread=False)
+
+
 # ---- line 5: her lips move (on screen) ---------------------------------------
-def s05_1():
-    uid = "s05_1"
+def _lips_macro(uid, eyes="open"):
     c = []
     c.append(rect(44, 170, 992, 1620, "#1A2132", stroke=None, sw=None))
     c.append(ellipse(540, 760, 760, 620, "#2A3448", None, 0))
     # her hair framing the close-up
     c.append(circle(540, 660, 560, HER["HAIR"], OUTLINE, 8))
-    c.append(g(head("open", "o", "raised", 0, 0, 3.0, uid + "-h", who="her", hoodie=False),
+    c.append(g(head(eyes, "o", "raised", 0, 0, 3.0, uid + "-h", who="her", hoodie=False),
                transform="translate(540, 808)"))
     c.append(call_ui(uid, "YOU", "00:11"))
     return screen_shell(uid, "".join(c), bg="#1A2132")
+
+
+def s05_1():
+    return _lips_macro("s05_1", "open")
+
+
+def s05_1_blink():
+    return _lips_macro("s05_1_blink", "closed")
 
 
 # ---- line 5: her pale hand slides out from under the blanket ------------------
