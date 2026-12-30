@@ -130,8 +130,16 @@ def _sock_glyph():
 
 def _bare_glyph(uid):
     b = rect(-32, -142, 64, 136, HER["FOOT"], stroke=OUTLINE, sw=6)
-    b += rect(8, -140, 22, 132, HER["FOOT_SH"], stroke=None, sw=None)
-    b += foot(HER["FOOT"], HER["FOOT_SH"], uid, bare=True)
+    b += rect(8, -140, 22, 134, HER["FOOT_SH"], stroke=None, sw=None)
+    # top of the foot, toes toward the viewer (same shape as the sock foot)
+    b += path("M -52,0 L 52,0 C 58,16 62,30 56,42 C 42,54 -14,56 -44,50 "
+              "C -62,44 -64,28 -56,14 C -54,8 -53,4 -52,0 Z", HER["FOOT"], OUTLINE, 6)
+    b += path("M -56,16 C -64,28 -62,44 -44,50 C -30,54 0,55 20,53 C -8,46 -36,38 -56,16 Z",
+              HER["FOOT_SH"], None, 0)
+    for (tx, ty, rx, ry) in ((-44, 48, 9, 8), (-27, 52, 8, 7), (-11, 54, 7.5, 6.5),
+                             (4, 54, 7, 6), (18, 53, 6.5, 5.5)):
+        b += ellipse(tx, ty, rx, ry, HER["FOOT"], OUTLINE, 4)
+    b += path("M -20,22 Q 0,30 22,24", "none", HER["FOOT_SH"], 4)
     return b
 
 
