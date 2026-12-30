@@ -76,16 +76,46 @@ Rebuild: `.venv/bin/python shots/make_shots.py`.
 
 ## Step 6 — Animation and captions
 
-`render/render.py` builds `render/build/video_silent.mp4` (silent; sound comes in Step 7).
+`render/render.py` reads `shots/shotlist.json` and `audio/word_timings.json`, then
+writes frames as raw RGB to FFmpeg (libx264, 30 fps, yuv420p, CRF 14).
 
-- Hard cuts, slow 100% → 106% push-in on every cut of lines 1 to 13, the choice card holds.
-- Blinks (0.1 s closed eyes) inside the cut: 12.45, 15.44, 17.20, 18.90, 39.50, 41.50,
-  43.25 s, and once on the choice card at 57.00 s. Her eyes snap open at 14.03 s, on "eyes".
-- Choice card tags pop 0.15 s apart: card A, VS, card B, banner.
-- Captions: Anton, uppercase, white with a 10 px black outline, 105 px. 1–4 words per
-group, timed to the voice, highlight words in yellow #F3BA2A or red #EE594C. Each group
-pops 85% → 93% → 100% over 3 frames. Centred at 64% height; the bottom 18% and right
-12% stay clear. 71 caption groups. Line 14 has no burned caption (the card is the text).
-- Clock tag: black tag top centre, cream "2:47 AM", on shots 1 to 13 only.
+- Hard cuts. Slow push-in 100% to 106% over each cut; the choice card holds still.
+- Blink beats (0.1 s) are SVG layer swaps inside their cut. The doppelganger blinks
+  half a beat late. No lip-sync.
+- Captions: Anton, uppercase, 105 px, white with a 10 px black outline. 1 to 4 words
+  per group, timed to the voice. Highlight words in yellow `#F3BA2A` or red `#EE594C`.
+  Each group pops 85% → 93% → 100% over 3 frames. Centre at 64% of height. Every
+  group is checked against the safe box: right 12% and bottom 18% stay clear.
+- Clock tag: black pill top centre, "2:47 AM" in cream, on lines 1 to 13. It pops in
+  over 3 frames at frame 0. The first frame is the hook, with no fade-in.
+- Line 14 has no burned caption; the choice card carries its own words.
 
-Rebuild: `.venv/bin/python render/render.py`.
+## Step 7 — Sound
+
+`audio/mix.py` (FFmpeg only, no downloads):
+- Voice `audio/voice_full.wav`.
+- One faint low drone (50 Hz + 100 Hz) from 0 to 53.225 s (end of line 13). It is off
+  for the 1 s before line 14 and for the whole choice card.
+- Effects, each made by FFmpeg `aevalsrc`: double phone ring + buzz (line 1), soft
+  text ping (line 6), dialling tone (line 8), floorboard creak (line 9), latch click
+  + door-shut click (line 12), soft bare feet (line 13). No music.
+- FFmpeg `loudnorm` to -16 LUFS (measured -16.1 LUFS, true peak -1.5 dBFS).
+  Report: `audio/sound_report.md`.
+
+## Step 8 — Render and check
+
+`render/final.py` muxes `render/build/video_silent.mp4` + `audio/mix.wav` into
+`render/the-nicer-one-ep1.mp4` (H.264 1080×1920, 30 fps, + AAC 48 kHz stereo).
+
+| Check | Result |
+| --- | --- |
+| ffprobe length | 60.000 s (target 58 to 63 s) |
+| Video | h264, 1080×1920, 30/1 fps, yuv420p, 1800 frames |
+| Audio | aac, 48000 Hz, stereo, 60.000 s |
+| Silence before line 14 | -91 dB (53.3 to 54.2 s) |
+| Mid-shot frames | 28 frames from the final MP4, all reviewed (contact sheets in `render/check/`, local) |
+
+Fix found during the check: the s08_2 shot art and the blink layers were corrected
+in `art/` before the final render. Release: `ep1` on GitHub.
+
+Rebuild: `.venv/bin/python render/render.py` then `.venv/bin/python render/final.py`.

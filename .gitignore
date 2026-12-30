@@ -35,3 +35,8 @@ shots/shotlist.json
 render/build/
 render/*.mp4
 render/*.png
+
+# Step 8 check frames and logs (local only)
+render/check/
+render/build_render.log
+*.log
