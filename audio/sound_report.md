@@ -1,6 +1,6 @@
 # Sound report — Episode 1
 
-Voice: `af_heart` (audio/voice_full.wav), lines 1 to 13 quiet, line 14 slightly brighter.
+Voice: `af_heart` (audio/voice_full.wav), all 14 lines at the same level (-1.5 dB headroom).
 Drone: one faint low tone (50 Hz + 100 Hz, slow beat), 0.00 s to 53.225 s (end of line 13).
 Off for 6.77 s: silent before line 14, then the choice card has no drone.
 No music.
