@@ -25,27 +25,20 @@ One night, three episodes: 2:47 AM (Ep 1), 4:19 AM (Ep 2), 7:41 AM (Ep 3).
 - Python environment: `the-nicer-one/.venv/bin/python` (not committed).
 - Full setup notes: `SETUP.md`.
 
-## Step 2 — Art style
+## Step 3 — Script
 
-Flat 2D vector cartoon drawn as layered SVG, rasterised to 1080 × 1920 PNG
-with `rsvg-convert`. Ink `#0C0E14`, 6 px at 1080 wide. Flat fills, one darker
-shadow shape per form. Gradients only for light glows: the phone screen, the
-hall lamp and the light under the bedroom door.
+`series/episode-01-script.md`: 14 lines, word for word from the brief (145 words).
 
-Committed art sources (Python, draws layered SVG):
+## Step 4 — Voice
 
-- `art/lib.py` — SVG helpers, palette, `rsvg-convert` wrapper.
-- `art/characters.py` — the narrator ("you") and the doppelganger ("her").
-  Layered face: eyes (open, closed, wide, looking left / right), mouth
-  (neutral, o, smile, too wide), brows (neutral, raised, worried). She is
-  barefoot, with sleeves over her hands, a too-wide smile and cool phone-blue
-  skin. Views: front close-up, full body, back view, profile.
-- `art/hall.py` — the hallway at night: teal wallpaper, wainscot, floorboards,
-  runner rug, bedroom door with brass handle and cold light under it,
-  staircase, amber hall lamp.
-- `art/make_sheets.py` — builds `art/narrator_sheet.png` and
-  `art/doppel_sheet.png` (both 1080 × 1920).
-- `art/README.md` — art notes and rebuild commands.
+Kokoro, `lang_code="a"`, speed 1.1, 24 kHz mono. Audition of lines 1 and 2:
 
-Generated art files (`art/*.svg`, `art/*.png`) are not committed; rebuild them
-from the scripts. Half-size previews go to `art/_preview/` (local only).
+| Voice | Line 1 median pitch | Line 2 median pitch | Combined |
+| --- | ---: | ---: | ---: |
+| `af_heart` | 195.7 Hz | 202.0 Hz | 197.4 Hz |
+| `af_bella` | 192.4 Hz | 202.6 Hz | 198.0 Hz |
+| `af_heart,af_sky` | 174.4 Hz | 189.6 Hz | 182.6 Hz |
+
+Pitch = median of voiced frames (librosa.pyin, 70–450 Hz). Target: near 225 Hz, about 165 wpm.
+Files: `audio/auditions/report.md`, `auditions.json`, listening file `ep1_audition.mp3` (local).
+Rebuild: `.venv/bin/python audio/audition.py`.

@@ -1,0 +1,103 @@
+{
+  "speed": 1.1,
+  "sr": 24000,
+  "lines": {
+    "line01": "At 2:47 AM, your phone rings. The caller is you.",
+    "line02": "You answer. She's lying in your bed, pulling the blanket up to her chin."
+  },
+  "voices": [
+    {
+      "slug": "af_heart",
+      "voice": "af_heart",
+      "label": "af_heart",
+      "lines": [
+        {
+          "id": "line01",
+          "text": "At 2:47 AM, your phone rings. The caller is you.",
+          "file": "audio/auditions/af_heart_line01.wav",
+          "duration_s": 3.925,
+          "words": 10,
+          "wpm": 152.9,
+          "median_pitch_hz": 195.7,
+          "p90_pitch_hz": 260.2,
+          "voiced_frames": 190
+        },
+        {
+          "id": "line02",
+          "text": "You answer. She's lying in your bed, pulling the blanket up to her chin.",
+          "file": "audio/auditions/af_heart_line02.wav",
+          "duration_s": 4.2,
+          "words": 14,
+          "wpm": 200.0,
+          "median_pitch_hz": 202.0,
+          "p90_pitch_hz": 244.2,
+          "voiced_frames": 218
+        }
+      ],
+      "combined_median_pitch_hz": 197.4,
+      "combined_p90_pitch_hz": 251.3
+    },
+    {
+      "slug": "af_bella",
+      "voice": "af_bella",
+      "label": "af_bella",
+      "lines": [
+        {
+          "id": "line01",
+          "text": "At 2:47 AM, your phone rings. The caller is you.",
+          "file": "audio/auditions/af_bella_line01.wav",
+          "duration_s": 4.375,
+          "words": 10,
+          "wpm": 137.1,
+          "median_pitch_hz": 192.4,
+          "p90_pitch_hz": 249.5,
+          "voiced_frames": 210
+        },
+        {
+          "id": "line02",
+          "text": "You answer. She's lying in your bed, pulling the blanket up to her chin.",
+          "file": "audio/auditions/af_bella_line02.wav",
+          "duration_s": 4.525,
+          "words": 14,
+          "wpm": 185.6,
+          "median_pitch_hz": 202.6,
+          "p90_pitch_hz": 238.2,
+          "voiced_frames": 244
+        }
+      ],
+      "combined_median_pitch_hz": 198.0,
+      "combined_p90_pitch_hz": 241.9
+    },
+    {
+      "slug": "af_heart_af_sky",
+      "voice": "af_heart,af_sky",
+      "label": "af_heart,af_sky (blend)",
+      "lines": [
+        {
+          "id": "line01",
+          "text": "At 2:47 AM, your phone rings. The caller is you.",
+          "file": "audio/auditions/af_heart_af_sky_line01.wav",
+          "duration_s": 3.95,
+          "words": 10,
+          "wpm": 151.9,
+          "median_pitch_hz": 174.4,
+          "p90_pitch_hz": 235.5,
+          "voiced_frames": 197
+        },
+        {
+          "id": "line02",
+          "text": "You answer. She's lying in your bed, pulling the blanket up to her chin.",
+          "file": "audio/auditions/af_heart_af_sky_line02.wav",
+          "duration_s": 4.225,
+          "words": 14,
+          "wpm": 198.8,
+          "median_pitch_hz": 189.6,
+          "p90_pitch_hz": 224.8,
+          "voiced_frames": 234
+        }
+      ],
+      "combined_median_pitch_hz": 182.6,
+      "combined_p90_pitch_hz": 226.1
+    }
+  ]
+}
