@@ -80,6 +80,7 @@ def build(who):
     defs.append(rg("tile-glow-blue", [(0, PHONE, 0.30), (0.55, "#6E8FB5", 0.14), (1, "#4463C0", 0)]))
     out.append(f"<defs>{''.join(defs)}</defs>")
     out.append(rect(0, 0, W, H, "url(#sheet-bg)", stroke=None, sw=None))
+    # faint wallpaper diamonds (teal wall nod)
     out.append(g("".join(f'<path d="M {x} 0 L {x+90} 90 M {x+90} 0 L {x} 90" stroke="{TEAL_L}" '
                          f'stroke-width="2" fill="none" opacity="0.05"/>' for x in range(-180, W + 180, 90)),
                  id="bg-diamonds"))
@@ -122,7 +123,7 @@ def build(who):
         out.append(g(bg + halo + fig, id=f"{uid}-panel", clip_path=f"url(#{cid})"))
         out.append(rect(px, py, bw, ph, "none", rx=22, stroke=OUTLINE, sw=6, id=f"{uid}-frame"))
         lp, _ = pill(px + 14, py + 12, name, size=20, pad=12, h=32)
-        out.append(g(lp, id=f"{uid}-label"))
+        out.append(g(lp, id=f"{uid}-panel-label"))
         out.append(text(px + bw / 2, py + ph - 9, sub, size=12.5, fill=TEAL_L, weight=600, anchor="middle"))
 
     out.append(text(W / 2, 1908, "THE NICER ONE  ·  original characters and art  ·  palette #0F1119 #437374 #CFE3F2 #E9A54B",
