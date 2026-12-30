@@ -31,16 +31,16 @@ def s08_2():
     c = []
     c.append(rect(44, 170, 992, 1620, "#121622", stroke=None, sw=None))
     c.append(ellipse(540, 520, 560, 440, "#1A2440", None, 0))
-    c.append(mum_avatar(540, 450, 126, uid + "-mum", bg=TEAL_L, ring=CREAM, rsw=8))
-    c.append(text(540, 676, "Mum", 104, CREAM, font="Anton"))
-    c.append(circle(468, 730, 10, "#3E9C5A", None, 0))
-    c.append(text(496, 744, "Connected  00:02", 40, PHONE, weight=500, anchor="start", opacity=0.8))
-    # cream speech bubble
-    bubble = path("M 170,850 L 910,850 C 950,850 972,876 972,912 L 972,1090 C 972,1126 948,1150 910,1150 "
-                  "L 460,1150 L 380,1236 L 404,1150 L 170,1150 C 132,1150 108,1126 108,1090 L 108,912 "
-                  "C 108,876 132,850 170,850 Z", CREAM, OUTLINE, 6)
-    bubble += text(540, 980, "WHO IS", 138, NIGHT0, font="Anton")
-    bubble += text(540, 1110, "THIS?", 138, NIGHT0, font="Anton")
+    c.append(mum_avatar(540, 410, 126, uid + "-mum", bg=TEAL_L, ring=CREAM, rsw=8))
+    c.append(text(540, 630, "Mum", 104, CREAM, font="Anton"))
+    c.append(circle(468, 686, 10, "#3E9C5A", None, 0))
+    c.append(text(496, 700, "Connected  00:02", 40, PHONE, weight=500, anchor="start", opacity=0.8))
+    # cream speech bubble (sits above the 64% caption line)
+    bubble = path("M 170,760 L 910,760 C 950,760 972,786 972,822 L 972,1000 C 972,1036 948,1060 910,1060 "
+                  "L 460,1060 L 380,1146 L 404,1060 L 170,1060 C 132,1060 108,1036 108,1000 L 108,822 "
+                  "C 108,786 132,760 170,760 Z", CREAM, OUTLINE, 6)
+    bubble += text(540, 890, "WHO IS", 138, NIGHT0, font="Anton")
+    bubble += text(540, 1020, "THIS?", 138, NIGHT0, font="Anton")
     c.append(g(bubble, id=f"{uid}-bubble"))
     # end-call button
     c.append(circle(540, 1600, 66, ALERT, OUTLINE, 5))
@@ -124,24 +124,31 @@ def s09_2():
 
 
 # ---- line 10: her face fills the screen -----------------------------------------
-def s10_1():
-    uid = "s10_1"
+def _face_fill(uid, eyes):
     c = []
     c.append(rect(44, 170, 992, 1620, "#1A2132", stroke=None, sw=None))
     c.append(ellipse(540, 820, 620, 560, "#263047", None, 0))
-    c.append(g(head("open", "smile", "neutral", 0, 0, 2.6, uid + "-h", who="her", hoodie=True),
+    c.append(g(head(eyes, "smile", "neutral", 0, 0, 2.6, uid + "-h", who="her", hoodie=True),
                transform="translate(540, 800)"))
     c.append(call_ui(uid, "YOU", "00:20"))
     return screen_shell(uid, "".join(c), bg="#1A2132")
 
 
+def s10_1():
+    return _face_fill("s10_1", "open")
+
+
+def s10_1_blink():
+    return _face_fill("s10_1_blink", "closed")
+
+
 # ---- line 11: macro on her mouth, speech bubble "COME BACK" ---------------------
-def _mouth_macro(uid, bubble):
+def _mouth_macro(uid, bubble, eyes="open"):
     c = []
     c.append(rect(44, 170, 992, 1620, "#1A2132", stroke=None, sw=None))
     c.append(ellipse(540, 900, 760, 640, "#263047", None, 0))
     c.append(circle(540, 700, 640, HER["HAIR"], OUTLINE, 8))
-    c.append(g(head("open", "o", "neutral", 0, 0, 4.4, uid + "-h", who="her", hoodie=False),
+    c.append(g(head(eyes, "o", "neutral", 0, 0, 4.4, uid + "-h", who="her", hoodie=False),
                transform="translate(540, 698)"))
     if bubble:
         b = path("M 220,300 L 860,300 C 902,300 926,326 926,362 L 926,520 C 926,556 902,580 860,580 "
@@ -155,6 +162,13 @@ def _mouth_macro(uid, bubble):
 def s11_1():
     uid = "s11_1"
     c = _mouth_macro(uid, False)
+    c.append(call_ui(uid, "YOU", "00:23"))
+    return screen_shell(uid, "".join(c), bg="#1A2132")
+
+
+def s11_1_blink():
+    uid = "s11_1_blink"
+    c = _mouth_macro(uid, False, eyes="closed")
     c.append(call_ui(uid, "YOU", "00:23"))
     return screen_shell(uid, "".join(c), bg="#1A2132")
 

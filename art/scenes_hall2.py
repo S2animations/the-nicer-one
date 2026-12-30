@@ -41,14 +41,26 @@ def s03_2():
     return _hall_face("s03_2", "open", "neutral", "neutral", cold=0.62, warm=0.0, cy=800, s=3.0)
 
 
+def s03_2_blink():
+    return _hall_face("s03_2_blink", "closed", "neutral", "neutral", cold=0.62, warm=0.0, cy=800, s=3.0)
+
+
 # ---- line 4: your face, flat, no smile --------------------------------------------
 def s04_2():
     return _hall_face("s04_2", "open", "neutral", "neutral", cold=0.22, warm=0.22, cy=800, s=3.0)
 
 
+def s04_2_blink():
+    return _hall_face("s04_2_blink", "closed", "neutral", "neutral", cold=0.22, warm=0.22, cy=800, s=3.0)
+
+
 # ---- line 10: your face in the hall, lit by the screen -----------------------------
 def s10_2():
     return _hall_face("s10_2", "open", "neutral", "worried", cold=0.66, warm=0.12, cy=790, s=3.0)
+
+
+def s10_2_blink():
+    return _hall_face("s10_2_blink", "closed", "neutral", "worried", cold=0.66, warm=0.12, cy=790, s=3.0)
 
 
 # ---- line 12: the bedroom door in the hallway, the latch clicks shut --------------
