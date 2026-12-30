@@ -1,7 +1,9 @@
-"""Step 5: Build every shot image (SVG -> 1080x1920 PNG) and shots/shotlist.json.
+"""Step 5-6: Build every shot image (SVG -> 1080x1920 PNG) and shots/shotlist.json.
 
 Run from the project root: .venv/bin/python shots/make_shots.py
-Every cut starts on a word from audio/word_timings.json.
+Every cut starts on a word from audio/word_timings.json. Blink beats (0.1 s) sit
+inside their cut, so the slow push-in keeps moving across them. Line 14 pops
+0.15 s apart.
 """
 import json
 import os
@@ -26,9 +28,14 @@ IMAGES = {
     "s02_2": P.s02_2,
     "s03_1": H2.s03_1,
     "s03_2": H2.s03_2,
+    "s03_2_blink": H2.s03_2_blink,
+    "s04_1a": P.s04_1a,
     "s04_1": P.s04_1,
+    "s04_1_blink": P.s04_1_blink,
     "s04_2": H2.s04_2,
+    "s04_2_blink": H2.s04_2_blink,
     "s05_1": P.s05_1,
+    "s05_1_blink": P.s05_1_blink,
     "s05_2": P.s05_2,
     "s06_1": P.s06_1,
     "s06_2": P.s06_2,
@@ -39,8 +46,11 @@ IMAGES = {
     "s09_1": C.s09_1,
     "s09_2": C.s09_2,
     "s10_1": C.s10_1,
+    "s10_1_blink": C.s10_1_blink,
     "s10_2": H2.s10_2,
+    "s10_2_blink": H2.s10_2_blink,
     "s11_1": C.s11_1,
+    "s11_1_blink": C.s11_1_blink,
     "s11_2": C.s11_2,
     "s12_1": H2.s12_1,
     "s12_2": H2.s12_2,
@@ -68,12 +78,21 @@ SEGMENTS = [
     ("s02_2", 6.880, 9.220, "in", "s02_2", 2, "Close-up of her closed eyes on the screen."),
     # line 3 (9.22 - 13.53)
     ("s03_1", 9.220, 11.280, "in", "s03_1", 3, "Wide hallway: you in front of the shut bedroom door, phone raised."),
-    ("s03_2", 11.280, 13.530, "in", "s03_2", 3, "The phone's glow on your face."),
+    ("s03_2", 11.280, 12.450, "in", "s03_2", 3, "The phone's glow on your face."),
+    ("s03_2_blink", 12.450, 12.550, "in", "s03_2", 3, "Blink (0.1 s)."),
+    ("s03_2", 12.550, 13.530, "in", "s03_2", 3, "Eyes open again."),
     # line 4 (13.53 - 18.12)
-    ("s04_1", 13.530, 16.390, "in", "s04_1", 4, "On the screen her eyes snap open, too-wide smile."),
-    ("s04_2", 16.390, 18.120, "in", "s04_2", 4, "Your face in the hall: flat, no smile."),
+    ("s04_1a", 13.530, 14.030, "in", "s04_1a", 4, "On the screen her eyes are still closed."),
+    ("s04_1", 14.030, 15.440, "in", "s04_1", 4, "On the beat (\"eyes\"): her eyes snap open, too-wide smile."),
+    ("s04_1_blink", 15.440, 15.540, "in", "s04_1", 4, "Half a beat late: she blinks (0.1 s)."),
+    ("s04_1", 15.540, 16.390, "in", "s04_1", 4, "Eyes open, still smiling."),
+    ("s04_2", 16.390, 17.200, "in", "s04_2", 4, "Your face in the hall: flat, no smile."),
+    ("s04_2_blink", 17.200, 17.300, "in", "s04_2", 4, "Blink (0.1 s)."),
+    ("s04_2", 17.300, 18.120, "in", "s04_2", 4, "Eyes open, flat."),
     # line 5 (18.12 - 22.18)
-    ("s05_1", 18.120, 19.980, "in", "s05_1", 5, "Her lips move on the screen."),
+    ("s05_1", 18.120, 18.900, "in", "s05_1", 5, "Her lips move on the screen."),
+    ("s05_1_blink", 18.900, 19.000, "in", "s05_1", 5, "Blink (0.1 s)."),
+    ("s05_1", 19.000, 19.980, "in", "s05_1", 5, "Her lips move on the screen."),
     ("s05_2", 19.980, 22.180, "in", "s05_2", 5, "Her pale hand slides out from under the blanket."),
     # line 6 (22.18 - 26.95)
     ("s06_1", 22.180, 24.600, "in", "s06_1", 6, "Message banner drops from the top: Mum, cream preview."),
@@ -88,29 +107,35 @@ SEGMENTS = [
     ("s09_1", 34.420, 36.980, "in", "s09_1", 9, "Phone view follows her across the bedroom floor: bare feet on the boards."),
     ("s09_2", 36.980, 38.200, "in", "s09_2", 9, "The brass handle on the screen."),
     # line 10 (38.20 - 42.23)
-    ("s10_1", 38.200, 40.650, "in", "s10_1", 10, "Her face fills the screen, eyes open."),
-    ("s10_2", 40.650, 42.230, "in", "s10_2", 10, "Your face in the hall, lit by the screen."),
+    ("s10_1", 38.200, 39.500, "in", "s10_1", 10, "Her face fills the screen, eyes open."),
+    ("s10_1_blink", 39.500, 39.600, "in", "s10_1", 10, "Blink (0.1 s)."),
+    ("s10_1", 39.600, 40.650, "in", "s10_1", 10, "Her eyes open again."),
+    ("s10_2", 40.650, 41.500, "in", "s10_2", 10, "Your face in the hall, lit by the screen."),
+    ("s10_2_blink", 41.500, 41.600, "in", "s10_2", 10, "Blink (0.1 s)."),
+    ("s10_2", 41.600, 42.230, "in", "s10_2", 10, "Eyes open again."),
     # line 11 (42.23 - 45.60)
-    ("s11_1", 42.230, 44.230, "in", "s11_1", 11, "Macro on her mouth on the screen."),
+    ("s11_1", 42.230, 43.250, "in", "s11_1", 11, "Macro on her mouth on the screen."),
+    ("s11_1_blink", 43.250, 43.350, "in", "s11_1", 11, "Blink (0.1 s)."),
+    ("s11_1", 43.350, 44.230, "in", "s11_1", 11, "Her mouth moves."),
     ("s11_2", 44.230, 45.600, "in", "s11_2", 11, "Cream speech bubble: COME BACK."),
     # line 12 (45.60 - 49.30)
     ("s12_1", 45.600, 47.550, "in", "s12_1", 12, "Bedroom door in the hallway: brass handle, latch clicking shut."),
     ("s12_2", 47.550, 49.300, "in", "s12_2", 12, "The handle turning in the dark."),
     # line 13 (49.30 - 54.23; holds through the 1 s of silence)
     ("s13_1", 49.300, 51.510, "in", "s13_1", 13, "Low angle along the floorboards: your grey socks and a second pair of bare feet."),
-    ("s13_2", 51.510, 54.230, "in", "s13_2", 13, "Closer: the bare feet beside your socks, same ankles."),
-    # line 14 (54.23 - 60.00) choice card
-    ("s14_bg", 54.230, 54.450, "none", "s14", 14, "Line 14 starts over the darkened card."),
-    ("s14_a_pop", 54.450, 54.517, "none", "s14", 14, "Card A pops in."),
-    ("s14_a", 54.517, 54.717, "none", "s14", 14, "Card A: KNOCK ON THE DOOR."),
-    ("s14_vs_pop", 54.717, 54.784, "none", "s14", 14, "VS circle pops."),
-    ("s14_vs", 54.784, 54.984, "none", "s14", 14, "VS circle settled."),
-    ("s14_b_pop", 54.984, 55.051, "none", "s14", 14, "Card B pops in."),
-    ("s14_b", 55.051, 55.317, "none", "s14", 14, "Card B: RUN DOWNSTAIRS."),
-    ("s14_ban_pop", 55.317, 55.384, "none", "s14", 14, "YOUR CALL banner pops."),
-    ("s14_final", 55.384, 57.000, "none", "s14", 14, "Choice card complete: YOUR CALL: COMMENT A OR B."),
-    ("s14_blink", 57.000, 57.167, "none", "s14", 14, "You blink once."),
-    ("s14_final", 57.167, 60.000, "none", "s14", 14, "Hold on the choice card."),
+    ("s13_2", 51.510, 54.2333, "in", "s13_2", 13, "Closer: the bare feet beside your socks, same ankles."),
+    # line 14 (54.23 - 60.00) choice card: tags pop 0.15 s apart (frames 1627..1800)
+    ("s14_bg", 54.2333, 54.4667, "none", "s14", 14, "Line 14 starts over the darkened card."),
+    ("s14_a_pop", 54.4667, 54.5333, "none", "s14", 14, "Card A pops in."),
+    ("s14_a", 54.5333, 54.6000, "none", "s14", 14, "Card A: KNOCK ON THE DOOR."),
+    ("s14_vs_pop", 54.6000, 54.6667, "none", "s14", 14, "VS circle pops, 0.15 s after card A."),
+    ("s14_vs", 54.6667, 54.7333, "none", "s14", 14, "VS circle settled."),
+    ("s14_b_pop", 54.7333, 54.8000, "none", "s14", 14, "Card B pops in, 0.15 s after the VS circle."),
+    ("s14_b", 54.8000, 54.8667, "none", "s14", 14, "Card B: RUN DOWNSTAIRS."),
+    ("s14_ban_pop", 54.8667, 54.9333, "none", "s14", 14, "YOUR CALL banner pops, 0.15 s after card B."),
+    ("s14_final", 54.9333, 57.0000, "none", "s14", 14, "Choice card complete: YOUR CALL: COMMENT A OR B."),
+    ("s14_blink", 57.0000, 57.1667, "none", "s14", 14, "You blink once."),
+    ("s14_final", 57.1667, 60.0000, "none", "s14", 14, "Hold on the choice card."),
 ]
 
 
